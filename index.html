@@ -53083,8 +53083,8 @@ const app=document.getElementById('app');
 window.addEventListener('error',e=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:16px;right:16px;bottom:120px;color:#fff;background:rgba(180,0,0,.85);padding:12px;border-radius:12px;font-size:13px;z-index:99';d.textContent='加载出错：'+(e.message||'未知错误');document.body.appendChild(d);});
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x07332e);
-scene.fog=new THREE.Fog(0x07332e,20,46);
+scene.background=new THREE.Color(0x0a4038);
+scene.fog=new THREE.Fog(0x0a4038,22,48);
 const camera=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.1,120);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight,false);
@@ -53120,8 +53120,9 @@ function glowTexture(){
 }
 const glowTex=glowTexture();
 function addGlow(parent,pos,scale,color,opacity){
-  const m=new THREE.SpriteMaterial({map:glowTex,color,transparent:true,opacity,depthWrite:false,blending:THREE.AdditiveBlending});
-  const sp=new THREE.Sprite(m);sp.position.copy(pos);sp.scale.set(scale,scale,1);parent.add(sp);return sp;
+  // Halo sprites merged into an opaque mass on mobile Safari; keep a no-op handle
+  // so toggles/animation still work, and let emissive bulbs + lights carry the glow.
+  return {visible:true,material:{opacity:0}};
 }
 
 // lighting: cool moonlight + warm tree glow + gentle sky fill
