@@ -53098,7 +53098,7 @@ app.appendChild(renderer.domElement);
 let seed=20261224;
 const rand=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
 
-let theta=0,phi=1.16,radius=innerWidth<innerHeight?15.6:12.6,targetTheta=0,autoRotate=true,dragging=false,lastX=0,lastY=0,pinchDist=0;
+let theta=0,phi=1.16,radius=innerWidth<innerHeight?16.6:14.6,targetTheta=0,autoRotate=true,dragging=false,lastX=0,lastY=0,pinchDist=0;
 const el=renderer.domElement;el.style.touchAction='none';
 el.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(!dragging)return;targetTheta-=(e.clientX-lastX)*.008;phi=Math.max(.68,Math.min(1.42,phi-(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;});
