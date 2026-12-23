@@ -7,7 +7,6 @@
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(120% 90% at 50% 0%,#123c35 0%,#082722 42%,#031512 100%)}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(55% 42% at 50% 58%,rgba(255,196,107,.16),transparent 70%),radial-gradient(120% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.5) 100%);z-index:1}
   #app{position:fixed;inset:0}
   #app canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   .ui{position:fixed;left:0;right:0;top:0;padding:calc(20px + env(safe-area-inset-top)) 18px 0;text-align:center;color:#fff8ea;pointer-events:none;z-index:2;text-shadow:0 2px 22px rgba(0,0,0,.55)}
@@ -53083,8 +53082,8 @@ const app=document.getElementById('app');
 window.addEventListener('error',e=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:16px;right:16px;bottom:120px;color:#fff;background:rgba(180,0,0,.85);padding:12px;border-radius:12px;font-size:13px;z-index:99';d.textContent='加载出错：'+(e.message||'未知错误');document.body.appendChild(d);});
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x0a4038);
-scene.fog=new THREE.Fog(0x0a4038,22,48);
+scene.background=new THREE.Color(0x0d4a40);
+scene.fog=new THREE.Fog(0x0d4a40,24,52);
 const camera=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.1,120);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight,false);
@@ -53126,14 +53125,14 @@ function addGlow(parent,pos,scale,color,opacity){
 }
 
 // lighting: cool moonlight + warm tree glow + gentle sky fill
-scene.add(new THREE.HemisphereLight(0xbcd6e8,0x1c2b22,.55));
+scene.add(new THREE.HemisphereLight(0xcfe4ee,0x24382c,.8));
 const moon=new THREE.DirectionalLight(0xcfe2ff,1.15);
 moon.position.set(-7,12,6);moon.castShadow=true;
 moon.shadow.mapSize.set(1024,1024);
 moon.shadow.camera.left=-8;moon.shadow.camera.right=8;moon.shadow.camera.top=10;moon.shadow.camera.bottom=-4;
 moon.shadow.bias=-0.0004;
 scene.add(moon);
-const warm=new THREE.PointLight(0xffc46b,90,24,1.8);warm.position.set(0,4.3,2.6);scene.add(warm);
+const warm=new THREE.PointLight(0xffc46b,52,20,1.8);warm.position.set(0,4.3,2.6);scene.add(warm);
 const rim=new THREE.PointLight(0x7fb4c9,26,30,2);rim.position.set(-6,6,-7);scene.add(rim);
 
 // background stars + moon halo
@@ -53411,15 +53410,15 @@ const starGlow=addGlow(tree,new THREE.Vector3(0,7.02,0),1.7,0xffc46b,.34);
 function groundTexture(){
   const c=document.createElement('canvas');c.width=c.height=512;
   const x=c.getContext('2d');const g=x.createRadialGradient(256,256,40,256,256,256);
-  g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#eef3f6');g.addColorStop(.85,'#cfdde6');g.addColorStop(1,'rgba(160,185,200,0)');
+  g.addColorStop(0,'#f4f8fa');g.addColorStop(.55,'#dde8ee');g.addColorStop(.85,'#b9cdd8');g.addColorStop(1,'rgba(160,185,200,0)');
   x.fillStyle=g;x.fillRect(0,0,512,512);
   return new THREE.CanvasTexture(c);
 }
-const ground=new THREE.Mesh(new THREE.CircleGeometry(8.6,72),
+const ground=new THREE.Mesh(new THREE.CircleGeometry(6.9,72),
   new THREE.MeshStandardMaterial({map:groundTexture(),transparent:true,roughness:.92}));
 ground.rotation.x=-Math.PI/2;ground.position.y=.01;ground.receiveShadow=true;scene.add(ground);
-const mound=new THREE.Mesh(new THREE.SphereGeometry(4.9,48,24),new THREE.MeshStandardMaterial({color:0xf7fafc,roughness:1}));
-mound.scale.set(1,.12,1);mound.position.y=-.14;mound.receiveShadow=true;scene.add(mound);
+const mound=new THREE.Mesh(new THREE.SphereGeometry(4.25,48,24),new THREE.MeshStandardMaterial({color:0xf7fafc,roughness:1}));
+mound.scale.set(1,.09,1);mound.position.y=-.16;mound.receiveShadow=true;scene.add(mound);
 (function(){
   const n=260,pos=new Float32Array(n*3);
   for(let i=0;i<n;i++){const a=rand()*Math.PI*2,r=1.4+rand()*5.6;
